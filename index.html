@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060d24">
+<link rel="manifest" href="manifest.webmanifest">
+<title>J'Apprends Tout</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEzMmE1ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2MGQyNCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iaiIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJmN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzliNmJmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2JnKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zIDI0KSI+PHBhdGggZD0iTTMwNiAxNzYgVjMxNCBDMzA2IDM3MCAyNzIgMzk4IDIyOCAzOTggQzE5NCAzOTggMTY4IDM4MSAxNTUgMzUyIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaikiIHN0cm9rZS13aWR0aD0iNDYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzA2IDYyIEMzMTIgMTAwIDMyNiAxMTQgMzY0IDEyMCBDMzI2IDEyNiAzMTIgMTQwIDMwNiAxNzggQzMwMCAxNDAgMjg2IDEyNiAyNDggMTIwIEMyODYgMTE0IDMwMCAxMDAgMzA2IDYyIFoiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTMwKSIvPjwvZz48L3N2Zz4=">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#060d24;color:#fff;padding-bottom:84px;line-height:1.45}
+.wrap{max-width:960px;margin:auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:16px 0}
+header img{width:44px;height:44px}
+header b{font-size:1.2rem}
+header small{display:block;color:#9fb2e0}
+.hero{background:linear-gradient(135deg,#1f4fd1,#6a3fd6);border-radius:18px;padding:22px}
+.hero h1{font-size:1.5rem;margin-bottom:6px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.btn{background:#fff;color:#132a5e;font-weight:700;padding:12px 22px;border-radius:12px;margin-top:14px}
+input{width:100%;margin-top:16px;padding:14px;border-radius:12px;border:1px solid #27407f;background:#0e1b42;color:#fff;font:inherit}
+h2{font-size:1.15rem;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:#0e1b42;border:1px solid #1d3268;border-radius:14px;padding:14px;text-align:left;width:100%}
+.card .ico{font-size:1.8rem;display:block;margin-bottom:6px}
+.card small{display:block;color:#9fb2e0;margin-top:4px}
+.badge{display:inline-block;font-size:.72rem;border-radius:20px;padding:2px 9px;margin-top:8px;background:#22346b;color:#c5d3f5}
+.card .badge{display:block;width:fit-content}
+.card b{display:block}
+.badge.on{background:#1f6bff;color:#fff}
+.page{display:none}
+.page.active{display:block}
+.empty{color:#9fb2e0}
+#x-correction .card,#my-exams .card{margin-bottom:10px;display:block}
+#x-form .card{margin-bottom:10px}
+#x-form label.check{margin-top:10px}
+.level{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+#status{color:#b794f6;font-size:.85rem;margin-top:10px;min-height:1.2em}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a1435;border-top:1px solid #1d3268}
+nav button{flex:1;padding:10px 4px;color:#9fb2e0;font-size:.8rem}
+nav button span{display:block;font-size:1.3rem}
+nav button.active{color:#fff;background:#132a5e}
+label{display:block;margin-top:12px;font-size:.9rem}
+label input,select{margin-top:6px}
+select{width:100%;padding:14px;border-radius:12px;border:1px solid #27407f;background:#0e1b42;color:#fff;font:inherit}
+label.check{display:flex;gap:10px;align-items:flex-start}
+label.check input{width:22px;height:22px;flex:none;margin:0}
+.btn.alt{background:#22346b;color:#fff;margin-left:6px}
+#auth-msg{color:#b794f6;margin-top:12px}
+[hidden]{display:none!important}
+#resume .card,#mine .card{display:block;margin-bottom:8px}
+#l-text{white-space:pre-wrap;overflow-wrap:anywhere}
+#d-formations .card,#recommended .card,#recent .card,#f-levels .card{margin-bottom:8px;display:block}
+#f-levels h2{margin-top:18px}
+.cours{margin-bottom:10px}
+.periodes{display:flex;gap:8px;flex-wrap:wrap}
+.periodes button{padding:8px 14px}
+.periodes button:disabled{opacity:.45}
+.pre{white-space:pre-wrap}
+#ecole-box select{width:100%;margin-bottom:10px;padding:14px;border-radius:12px;background:#0e1b42;color:#fff;font:inherit}
+.bulletin{background:#fff;color:#0b1433;border-radius:12px;padding:12px;margin:12px 0;font-size:.85rem}
+.bulletin h3,.bulletin p{margin:0 0 4px}
+.scroll{overflow-x:auto}
+.bulletin table{border-collapse:collapse;font-size:.75rem;white-space:nowrap}
+.bulletin th,.bulletin td{border:1px solid #132a5e;padding:4px 6px;text-align:center}
+.bulletin td:first-child{text-align:left;white-space:normal;min-width:110px}
+.rouge{color:#e0405a;font-weight:700}
+#listen{position:fixed;right:12px;bottom:84px;z-index:5;background:#7b4dff;color:#fff;border-radius:30px;padding:12px 16px;font-weight:700;box-shadow:0 4px 14px #0008}
+main,body{padding-bottom:0}
+.page.active{padding-bottom:150px}
+textarea{width:100%;margin-top:6px;padding:14px;border-radius:12px;border:1px solid #27407f;background:#0e1b42;color:#fff;font:inherit}
+#admin-box input{margin-top:8px}
+#admin-box label.check input{margin-top:0}
+.card small{display:block}
+body.clair{background:#f2f5ff;color:#0b1433}
+body.clair .card,body.clair input,body.clair select,body.clair textarea,body.clair #ecole-box select{background:#fff;color:#0b1433;border-color:#b9c6ee}
+body.clair .hero{color:#fff}
+body.clair .btn:not(.hero .btn){background:#132a5e;color:#fff}
+body.clair small,body.clair .empty,body.clair header small{color:#43538a}
+body.clair #status,body.clair #auth-msg{color:#5b2bc4}
+#reseau{margin-left:auto;flex:none;max-width:42%;text-align:center;font-size:.75rem;font-weight:700;border-radius:20px;padding:5px 10px;color:#fff;background:#137a43}
+#reseau.off{background:#b3261e}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEzMmE1ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2MGQyNCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iaiIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJmN2JmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzliNmJmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2JnKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zIDI0KSI+PHBhdGggZD0iTTMwNiAxNzYgVjMxNCBDMzA2IDM3MCAyNzIgMzk4IDIyOCAzOTggQzE5NCAzOTggMTY4IDM4MSAxNTUgMzUyIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaikiIHN0cm9rZS13aWR0aD0iNDYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzA2IDYyIEMzMTIgMTAwIDMyNiAxMTQgMzY0IDEyMCBDMzI2IDEyNiAzMTIgMTQwIDMwNiAxNzggQzMwMCAxNDAgMjg2IDEyNiAyNDggMTIwIEMyODYgMTE0IDMwMCAxMDAgMzA2IDYyIFoiIGZpbGw9IiNmZmZmZmYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTMwKSIvPjwvZz48L3N2Zz4=" alt="">
+  <div><b>J'Apprends Tout</b><small>Le savoir n'a pas de frontières</small></div>
+</header>
+
+<section class="page active" id="accueil">
+  <div class="hero">
+    <h1>Apprenez un métier, une langue, une science</h1>
+    <p>Progressez à votre rythme, niveau par niveau.</p>
+    <button class="btn" data-go="academies">Commencer</button>
+  </div>
+  <button class="btn" type="button" id="ouvrir-biblio">📚 Leçons sans internet et sans compte</button>
+  <div class="card" id="rappel" hidden>
+    <b>⏰ Rappel d'étude chaque jour</b>
+    <label>Heure<input type="time" id="rappel-heure" value="18:00"></label>
+    <button class="badge" type="button" id="rappel-oui">Activer le rappel</button>
+    <button class="badge" type="button" id="rappel-non">Désactiver</button>
+    <small id="rappel-msg"></small>
+  </div>
+  <input id="search" type="search" placeholder="Rechercher une académie…">
+  <p id="status"></p>
+  <h2>Continuer mon apprentissage</h2>
+  <div id="resume"><p class="card empty">Vous n'avez pas encore commencé de formation.</p></div>
+  <h2>Académies populaires</h2>
+  <div class="grid" id="popular"></div>
+  <h2>Formations recommandées</h2>
+  <div id="recommended"><p class="card empty">Connexion Internet nécessaire pour charger les formations.</p></div>
+  <h2>Nouveaux cours</h2>
+  <div id="recent"><p class="card empty">Connexion Internet nécessaire pour charger les cours.</p></div>
+  <h2>Ma progression</h2>
+  <p class="card empty" id="progress">Connectez-vous pour enregistrer votre progression.</p>
+</section>
+
+<section class="page" id="academies">
+  <h2>Toutes les académies</h2>
+  <div class="grid" id="all"></div>
+</section>
+
+<section class="page" id="detail">
+  <button class="badge" data-go="academies">← Retour</button>
+  <h2 id="d-title"></h2>
+  <p id="d-text" class="empty"></p>
+  <h2>Formations</h2>
+  <div id="d-formations"></div>
+  <h2 id="levels-title">Les 6 niveaux</h2>
+  <div id="levels"></div>
+</section>
+
+<section class="page" id="formation">
+  <button class="badge" data-go="academies">← Retour</button>
+  <h2 id="f-title"></h2>
+  <p id="f-text" class="empty"></p>
+  <div id="f-levels"></div>
+</section>
+
+<section class="page" id="lecon">
+  <button class="badge" data-go="formation">← Retour à la formation</button>
+  <h2 id="l-title"></h2>
+  <div class="card" id="l-text"></div>
+  <button class="btn" type="button" id="done">Leçon terminée</button>
+  <p id="done-msg" class="empty"></p>
+</section>
+
+<section class="page" id="examen">
+  <button class="badge" type="button" id="x-back">← Retour à la formation</button>
+  <h2 id="x-title"></h2>
+  <p class="empty">Il faut au moins 70 % de bonnes réponses.</p>
+  <form id="x-form"></form>
+  <p id="x-msg" class="empty"></p>
+  <div id="x-correction"></div>
+</section>
+
+<section class="page" id="ecole">
+  <div id="ecole-box"></div>
+</section>
+
+<section class="page" id="admin">
+  <div id="admin-box"></div>
+</section>
+
+<section class="page" id="apprendre">
+  <h2>Mon apprentissage</h2>
+  <div id="mine"><p class="card empty">Connectez-vous pour voir vos leçons terminées.</p></div>
+  <h2>Mes examens</h2>
+  <div id="my-exams"><p class="card empty">Connectez-vous pour voir vos examens.</p></div>
+  <p class="card empty">Examens disponibles : académie Mathématiques.</p>
+</section>
+
+<section class="page" id="biblio">
+  <div id="biblio-box"></div>
+</section>
+
+<section class="page" id="profil">
+  <h2>Mon profil</h2>
+  <form class="card" id="f-auth" hidden>
+    <label>Pseudo (pour créer un compte)<input id="pseudo" maxlength="30" autocomplete="nickname"></label>
+    <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
+    <label>Mot de passe (8 caractères minimum)<input id="password" type="password" minlength="8" required></label>
+    <label class="check"><input id="accord" type="checkbox"> J'ai 18 ans ou plus, ou un parent est avec moi et accepte la création du compte.</label>
+    <button class="btn" type="submit" value="connexion">Se connecter</button>
+    <button class="btn alt" type="submit" value="inscription">Créer mon compte</button>
+  </form>
+  <form class="card" id="f-profil" hidden>
+    <b id="p-nom"></b><small id="p-role"></small>
+    <label>Pseudo<input id="e-pseudo" minlength="2" maxlength="30" required></label>
+    <label>Pays<input id="e-pays" maxlength="60"></label>
+    <label>Langue préférée<select id="e-langue">
+      <option value="fr">Français</option><option value="en">English</option><option value="pt">Português</option>
+      <option value="ln">Lingála</option><option value="es">Español</option><option value="ar">العربية</option>
+      <option value="zh">中文</option><option value="de">Deutsch</option></select></label>
+    <small>L'application est pour l'instant en français.</small>
+    <button class="btn" type="submit">Enregistrer</button>
+    <button class="btn alt" type="button" id="logout">Se déconnecter</button>
+  </form>
+  <p id="auth-msg"></p>
+</section>
+</div>
+
+<nav>
+  <button class="active" data-go="accueil"><span>🏠</span>Accueil</button>
+  <button data-go="academies"><span>🎓</span>Académies</button>
+  <button type="button" data-go="ecole"><span>🏫</span>École</button>
+  <button data-go="apprendre"><span>📘</span>Apprendre</button>
+  <button data-go="profil"><span>👤</span>Profil</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Clé publique uniquement. Jamais la clé « secret » ici.
+const SUPABASE_URL = "https://rpwwjcucwwmdnlnzokfn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MmpeFr2exAmcVXZAGnZq-Q_eebwdQS7";
+
+const academies = [
+ ["💻","Informatique et programmation"],["🤖","Intelligence artificielle"],["🔌","Robotique et électronique"],
+ ["⚡","Électricité"],["🔧","Mécanique"],["🏗️","Ingénierie"],["📐","Mathématiques"],["⚗️","Physique et chimie"],
+ ["🧬","Biologie et sciences"],["🗣️","Langues étrangères"],["💼","Commerce et entrepreneuriat"],
+ ["📊","Comptabilité et gestion"],["📣","Marketing et communication"],["🎨","Design graphique"],
+ ["🎬","Photographie et cinéma"],["🎵","Musique et arts"],["🌱","Agriculture et élevage"],
+ ["🍲","Cuisine et restauration"],["🧵","Couture et mode"],["🏠","Construction et architecture"],
+ ["🚰","Plomberie et métiers techniques"],["🌟","Développement personnel"],["🌍","Histoire et géographie"],
+ ["⚖️","Droit et connaissances civiques"]
+].map(function (a) { return { ico: a[0], nom: a[1], description: "", ouverte: false }; });
+
+const niveaux = ["Débutant","Élémentaire","Intermédiaire","Avancé","Expert","Professionnel"];
+const $ = function (id) { return document.getElementById(id); };
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function go(page) {
+  document.querySelectorAll(".page").forEach(function (p) { p.classList.toggle("active", p.id === page); });
+  document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("active", b.dataset.go === page); });
+  window.scrollTo(0, 0);
+}
+
+function card(a) {
+  const c = el("button", "", "card");
+  c.append(el("span", a.ico, "ico"), el("b", a.nom),
+    el("span", a.ouverte ? "Disponible" : "En ligne", a.ouverte ? "badge on" : "badge"));
+  c.addEventListener("click", function () {
+    $("d-title").textContent = a.ico + " " + a.nom;
+    $("d-text").textContent = a.description;
+    $("d-formations").textContent = "";
+    const list = formations.filter(function (f) { return a.id && f.academie_id === a.id; });
+    list.forEach(function (f) { $("d-formations").append(formationCard(f)); });
+    if (!list.length) $("d-formations").append(el("p", "Connexion Internet nécessaire pour voir les formations.", "card empty"));
+    $("levels-title").hidden = $("levels").hidden = true;
+    $("levels").textContent = "";
+    niveaux.forEach(function (n, i) {
+      const row = el("div", "", "card level");
+      row.append(el("b", "Niveau " + (i + 1) + " : " + n), el("span", "🔒"));
+      $("levels").append(row);
+    });
+    go("detail");
+  });
+  return c;
+}
+
+let formations = [];
+let done = new Map();   // leçons terminées : id -> titre
+let current = null;     // leçon ouverte
+let opened = null;      // formation ouverte
+
+function message(box, t) { box.textContent = ""; box.append(el("p", t, "card empty")); }
+
+function showProgress() {
+  if (!user) {
+    $("progress").textContent = "Connectez-vous pour enregistrer votre progression.";
+    message($("mine"), "Connectez-vous pour voir vos leçons terminées.");
+  } else {
+    $("progress").textContent = done.size + " leçon(s) terminée(s)";
+    if (done.size) {
+      $("mine").textContent = "";
+      done.forEach(function (titre) { $("mine").append(el("p", "✅ " + titre, "card")); });
+    } else message($("mine"), "Aucune leçon terminée pour le moment.");
+  }
+  if (user && done.size && formations.length) {
+    $("resume").textContent = "";
+    $("resume").append(formationCard(formations[formations.length - 1]));
+  } else message($("resume"), "Vous n'avez pas encore commencé de formation.");
+  if (current) showDone();
+}
+
+function correction(details) {
+  const box = el("div", "");
+  details.forEach(function (d) {
+    const c = el("div", "", "card");
+    c.append(el("b", (d.juste ? "✅ " : "❌ ") + "Question " + d.numero + " : " + d.question),
+      el("small", "Votre réponse : " + d.reponse));
+    if (d.bonne && !d.juste) c.append(el("small", "Bonne réponse : " + d.bonne));
+    if (!d.juste && d.conseil) c.append(el("small", "💡 " + d.conseil));
+    box.append(c);
+  });
+  return box;
+}
+
+async function showExams() {
+  const box = $("my-exams");
+  if (!user) { message(box, "Connectez-vous pour voir vos examens."); return; }
+  const res = await db.from("examens")
+    .select("score, total, reussi, passe_le, details, niveaux(numero, formations(titre))")
+    .order("passe_le", { ascending: false });
+  if (res.error) { message(box, "Examens indisponibles : " + res.error.message); return; }
+  if (!res.data.length) { message(box, "Aucun examen passé pour le moment."); return; }
+  box.textContent = "";
+  res.data.forEach(function (x) {
+    const b = el("button", "", "card");
+    b.type = "button";
+    const n = x.niveaux;
+    b.append(el("b", (x.reussi ? "🏅 " : "📝 ") + (n && n.formations ? n.formations.titre + " · Niveau " + n.numero : "Examen")),
+      el("small", x.score + "/" + x.total + " · " + new Date(x.passe_le).toLocaleDateString("fr-FR") +
+        (x.details ? " · Toucher pour voir la correction" : "")));
+    let shown = null;
+    b.addEventListener("click", function () {
+      if (shown) { shown.remove(); shown = null; return; }
+      if (x.details) { shown = correction(x.details); b.after(shown); }
+    });
+    box.append(b);
+  });
+}
+
+function showDone() {
+  const ok = done.has(current);
+  $("done").disabled = ok;
+  $("done").textContent = ok ? "✅ Leçon terminée" : "Leçon terminée";
+}
+
+async function loadProgress() {
+  done = new Map();
+  if (user) {
+    const res = await db.from("progression").select("lecon_id, lecons(titre)").order("termine_le");
+    if (res.error) { $("progress").textContent = "Progression indisponible : " + res.error.message; return; }
+    res.data.forEach(function (r) { done.set(r.lecon_id, r.lecons ? r.lecons.titre : "Leçon"); });
+  }
+  showProgress();
+  showExams();
+}
+
+function formationCard(f) {
+  const c = el("button", "", "card");
+  c.append(el("b", f.titre), el("small", f.description || ""), el("span", "Disponible", "badge on"));
+  c.addEventListener("click", function () { openFormation(f); });
+  return c;
+}
+
+async function openFormation(f) {
+  opened = f;
+  $("f-title").textContent = f.titre;
+  $("f-text").textContent = f.description || "";
+  const box = $("f-levels");
+  box.textContent = "Chargement…";
+  go("formation");
+  const res = await db.from("niveaux").select("id, numero, lecons(id, titre, contenu, ordre)")
+    .eq("formation_id", f.id).order("numero");
+  if (res.error) { box.textContent = "Erreur : " + res.error.message; return; }
+  const exams = new Map();   // niveau -> questions
+  const passed = new Set();  // niveaux réussis
+  const quiz = await db.from("questions").select("id, niveau_id, question, choix, ordre")
+    .in("niveau_id", res.data.map(function (n) { return n.id; })).order("ordre");
+  if (!quiz.error) quiz.data.forEach(function (q) {
+    if (!exams.has(q.niveau_id)) exams.set(q.niveau_id, []);
+    exams.get(q.niveau_id).push(q);
+  });
+  if (user && exams.size) {
+    const mine = await db.from("examens").select("niveau_id").eq("reussi", true);
+    if (!mine.error) mine.data.forEach(function (r) { passed.add(r.niveau_id); });
+  }
+  if (opened !== f) return;
+  box.textContent = "";
+  let locked = false, previous = null;
+  res.data.forEach(function (n) {
+    if (previous && exams.has(previous.id) && !passed.has(previous.id)) locked = true;
+    previous = n;
+    box.append(el("h2", (locked ? "🔒 " : "") + "Niveau " + n.numero + " : " + niveaux[n.numero - 1]));
+    if (locked) {
+      box.append(el("p", "Réussissez l'examen du niveau " + (n.numero - 1) + " pour débloquer.", "card empty"));
+      return;
+    }
+    n.lecons.sort(function (x, y) { return x.ordre - y.ordre; }).forEach(function (l) {
+      const b = el("button", (done.has(l.id) ? "✅ " : "📘 ") + l.titre, "card");
+      b.addEventListener("click", function () {
+        $("l-title").textContent = l.titre;
+        $("l-text").textContent = l.contenu || "";
+        current = l.id;
+        $("done-msg").textContent = "";
+        showDone();
+        go("lecon");
+      });
+      box.append(b);
+    });
+    if (exams.has(n.id)) {
+      const x = el("button", passed.has(n.id) ? "🏅 Examen réussi" : "📝 Passer l'examen", "btn");
+      x.type = "button";
+      x.addEventListener("click", function () { openExam(n, exams.get(n.id)); });
+      box.append(x);
+    }
+  });
+}
+
+let exam = null;   // niveau en cours d'examen
+
+function openExam(n, questions) {
+  exam = { niveau: n.id, questions: questions };
+  $("x-title").textContent = "Examen · Niveau " + n.numero;
+  $("x-correction").textContent = "";
+  $("x-msg").textContent = user ? "" : "Connectez-vous dans Profil pour passer l'examen.";
+  const form = $("x-form");
+  form.textContent = "";
+  questions.forEach(function (q, i) {
+    const block = el("div", "", "card");
+    block.append(el("b", (i + 1) + ". " + q.question));
+    q.choix.forEach(function (c, j) {
+      const label = el("label", "", "check");
+      const input = document.createElement("input");
+      input.type = "radio"; input.name = "q" + q.id; input.value = j;
+      label.append(input, el("span", c));
+      block.append(label);
+    });
+    form.append(block);
+  });
+  const send = el("button", "Envoyer mes réponses", "btn");
+  send.disabled = !user;
+  form.append(send);
+  go("examen");
+}
+
+$("x-form").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const form = e.target, answers = {};
+  for (const q of exam.questions) {
+    const pick = form.querySelector('input[name="q' + q.id + '"]:checked');
+    if (!pick) { $("x-msg").textContent = "Répondez à toutes les questions."; return; }
+    answers[q.id] = Number(pick.value);
+  }
+  const send = form.querySelector("button");
+  send.disabled = true;
+  $("x-msg").textContent = "Correction…";
+  const res = await db.rpc("passer_examen", { p_niveau: exam.niveau, p_reponses: answers });
+  if (res.error) { $("x-msg").textContent = res.error.message; send.disabled = false; return; }
+  const r = res.data;
+  $("x-msg").textContent = r.reussi
+    ? "🎉 Réussi : " + r.score + "/" + r.total + ". Retournez à la formation."
+    : "Score : " + r.score + "/" + r.total + ". Relisez les leçons et réessayez dans une minute.";
+  send.disabled = r.reussi;
+  $("x-correction").textContent = "";
+  if (r.details) $("x-correction").append(el("h2", "Correction"), correction(r.details));
+  showExams();
+  if (!r.reussi) setTimeout(function () { send.disabled = false; }, 60000);
+});
+
+$("x-back").addEventListener("click", function () { if (opened) openFormation(opened); });
+
+function fill(box, list) {
+  box.textContent = "";
+  list.forEach(function (a) { box.append(card(a)); });
+  if (!list.length) box.append(el("p", "Aucun résultat.", "empty"));
+}
+
+function normal(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+function render() {
+  const q = normal($("search").value.trim());
+  const found = academies.filter(function (a) { return normal(a.nom).includes(q); });
+  fill($("popular"), q ? found : academies.slice(0, 4));
+  fill($("all"), academies);
+}
+
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let user = null;
+
+function say(t) { $("auth-msg").textContent = t; }
+
+function french(error) {
+  const m = error.message;
+  if (m.includes("Invalid login")) return "E-mail ou mot de passe incorrect.";
+  if (m.includes("already registered")) return "Cet e-mail a déjà un compte. Touchez « Se connecter ».";
+  if (m.includes("rate limit")) return "Trop d'essais. Réessayez plus tard.";
+  return "Erreur : " + m;
+}
+
+$("done").addEventListener("click", async function () {
+  if (!user) { $("done-msg").textContent = "Connectez-vous dans Profil pour enregistrer votre progression."; return; }
+  const id = current;
+  const res = await db.from("progression").insert({ lecon_id: id });
+  if (res.error && res.error.code !== "23505") { $("done-msg").textContent = "Erreur : " + res.error.message; return; }
+  done.set(id, $("l-title").textContent);
+  showProgress();
+});
+
+document.querySelector('#lecon [data-go="formation"]').addEventListener("click", function () {
+  if (opened) openFormation(opened);
+});
+
+async function showProfile() {
+  $("f-auth").hidden = !!user;
+  $("f-profil").hidden = true;
+  if (!user) return;
+  const res = await db.from("profils").select("pseudo, role, pays, langue").eq("id", user.id).maybeSingle();
+  if (res.error) { say(french(res.error)); return; }
+  if (!res.data) { say("Profil introuvable."); $("f-profil").hidden = false; return; }
+  $("p-nom").textContent = "Bonjour " + res.data.pseudo + " 👋";
+  $("p-role").textContent = "Rôle : " + res.data.role;
+  $("e-pseudo").value = res.data.pseudo;
+  $("e-pays").value = res.data.pays || "";
+  $("e-langue").value = res.data.langue;
+  $("f-profil").hidden = false;
+}
+
+$("f-auth").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const signup = e.submitter && e.submitter.value === "inscription";
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const pseudo = $("pseudo").value.trim();
+  if (signup && pseudo.length < 2) { say("Choisissez un pseudo (2 caractères minimum)."); return; }
+  if (signup && !$("accord").checked) { say("Cochez la case avant de créer le compte."); return; }
+  say("Patientez…");
+  const res = signup
+    ? await db.auth.signUp({ email: email, password: password, options: { data: { pseudo: pseudo, parent: champParent.value.trim() }, emailRedirectTo: retourSite } })
+    : await db.auth.signInWithPassword({ email: email, password: password });
+  if (res.error) { say(french(res.error)); return; }
+  if (!res.data.session) { say("Compte créé. Confirmez votre e-mail, puis connectez-vous."); return; }
+  $("password").value = "";
+  say(signup ? "✅ Compte créé !" : "✅ Vous êtes connecté.");
+});
+
+$("f-profil").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const res = await db.from("profils").update({
+    pseudo: $("e-pseudo").value.trim(), pays: $("e-pays").value.trim(), langue: $("e-langue").value
+  }).eq("id", user.id);
+  if (res.error) { say(french(res.error)); return; }
+  await showProfile();
+  say("✅ Profil enregistré.");
+});
+
+$("logout").addEventListener("click", async function () {
+  await db.auth.signOut();
+  say("Vous êtes déconnecté.");
+});
+
+if (db) {
+  db.auth.onAuthStateChange(function (event, session) {
+    user = session ? session.user : null;
+    setTimeout(function () { showProfile(); loadProgress(); if ($("ecole").classList.contains("active")) showEcole(); }, 0);
+  });
+} else {
+  say("Connexion Internet nécessaire pour le compte.");
+}
+
+async function load() {
+  if (!db) { $("status").textContent = "Mode hors connexion."; return; }
+  const res = await db.from("academies").select("id, nom, description").order("ordre");
+  if (res.error) { $("status").textContent = "Erreur : " + res.error.message; return; }
+  res.data.forEach(function (row) {
+    const a = academies.find(function (x) { return x.nom === row.nom; });
+    if (a) { a.id = row.id; a.ouverte = true; a.description = row.description; }
+  });
+  $("status").textContent = "✅ Connecté à la base de données";
+  render();
+  const list = await db.from("formations").select("id, academie_id, titre, description").order("id", { ascending: false });
+  if (list.error) { $("status").textContent = "Erreur : " + list.error.message; return; }
+  formations = list.data;
+  if (formations.length) {
+    [$("recommended"), $("recent")].forEach(function (box) {
+      box.textContent = "";
+      formations.slice(0, 4).forEach(function (f) { box.append(formationCard(f)); });
+    });
+    showProgress();
+  }
+}
+
+document.querySelectorAll("[data-go]").forEach(function (b) {
+  b.addEventListener("click", function () { go(b.dataset.go); });
+});
+$("search").addEventListener("input", render);
+render();
+load();
+
+/* ---------- L'ÉCOLE ---------- */
+const CLASSES = ["1re année secondaire", "2e année secondaire", "3e année secondaire",
+  "1re année des humanités", "2e année des humanités", "3e année des humanités",
+  "4e année des humanités", "5e année des humanités", "6e année des humanités",
+  "L1 (université)", "L2 (université)", "L3 (université)"];
+let S = null;
+
+function btn(text, action, cls) {
+  const b = el("button", text, cls || "btn");
+  b.type = "button";
+  b.addEventListener("click", action);
+  return b;
+}
+
+function ecoleBox() { const box = $("ecole-box"); box.textContent = ""; window.scrollTo(0, 0); return box; }
+
+function ecoleMessage(t, back) {
+  const box = ecoleBox();
+  box.append(el("p", t, "card empty"));
+  if (back) box.append(btn("Réessayer", showEcole));
+}
+
+async function showEcole() {
+  if (!db) return ecoleMessage("Connexion Internet nécessaire.");
+  if (!user) return ecoleMessage("Connectez-vous dans Profil pour entrer à l'école.");
+  ecoleMessage("Chargement…");
+  const r = await Promise.all([
+    db.from("ecole_eleves").select("classe, session, option_id, debut, diplome").maybeSingle(),
+    db.from("ecole_fiches").select("nom, postnom, prenom, naissance, ville, pays").maybeSingle(),
+    db.from("ecole_reglages").select("mode_test").maybeSingle(),
+    db.from("ecole_options").select("id, nom, domaine").order("id")
+  ]);
+  const bad = r.find(function (x) { return x.error; });
+  if (bad) return ecoleMessage("École indisponible : " + bad.error.message, true);
+  S = { eleve: r[0].data, fiche: r[1].data, test: r[2].data && r[2].data.mode_test, options: r[3].data };
+  const e = S.eleve;
+  if (!e || !S.fiche) return ficheForm();
+  if (e.diplome) return attestation();
+  if (e.classe >= 4 && !e.option_id) {
+    const avec = await db.from("ecole_lecons").select("cours_id").eq("classe", 4);
+    const liens = await db.from("ecole_cours").select("id, option_id").in("id", (avec.data || []).map(function (l) { return l.cours_id; }));
+    if (avec.error || liens.error) return ecoleMessage("Erreur de chargement.", true);
+    S.optionsDispo = liens.data.map(function (c) { return c.option_id; });
+    return choixOption();
+  }
+
+  let cq = db.from("ecole_cours").select("id, nom, ordre").order("ordre");
+  cq = e.classe <= 3 ? cq.is("option_id", null) : cq.eq("option_id", e.option_id);
+  const cours = await cq;
+  if (cours.error) return ecoleMessage("Erreur : " + cours.error.message, true);
+  S.cours = cours.data;
+  const ids = S.cours.map(function (c) { return c.id; });
+  const more = await Promise.all([
+    db.from("ecole_lecons").select("id, cours_id, classe, periode, titre, contenu")
+      .in("cours_id", ids).in("classe", [e.classe - 1, e.classe]),
+    db.from("ecole_notes").select("cours_id, periode, points, details").eq("session", e.session)
+  ]);
+  const bad2 = more.find(function (x) { return x.error; });
+  if (bad2) return ecoleMessage("Erreur : " + bad2.error.message, true);
+  S.lecons = more[0].data;
+  S.notes = more[1].data;
+  S.jour = Math.floor((Date.now() - new Date(e.debut).getTime()) / 86400000) + 1;
+  accueilClasse();
+}
+
+function ficheForm() {
+  const box = ecoleBox(), f = S.fiche || {};
+  box.append(el("h2", "Coordonnées de l'élève"),
+    el("p", "Elles seront écrites sur vos bulletins. Donnez les vraies informations, avec l'accord d'un parent pour un enfant.", "empty"));
+  const form = el("form", "");
+  [["nom", "Nom", "text"], ["postnom", "Post-nom (facultatif)", "text"], ["prenom", "Prénom", "text"],
+   ["naissance", "Date de naissance", "date"], ["ville", "Ville", "text"], ["pays", "Pays", "text"]].forEach(function (c) {
+    const label = el("label", c[1]), input = document.createElement("input");
+    input.name = c[0]; input.type = c[2]; input.value = f[c[0]] || "";
+    input.required = c[0] !== "postnom";
+    label.append(input);
+    form.append(label);
+  });
+  const msg = el("p", "", "empty"), send = el("button", "Enregistrer", "btn");
+  form.append(send, msg);
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    send.disabled = true;
+    const v = Object.fromEntries(new FormData(form));
+    const res = await db.rpc("ecole_inscrire", { p_nom: v.nom, p_postnom: v.postnom, p_prenom: v.prenom,
+      p_naissance: v.naissance, p_ville: v.ville, p_pays: v.pays });
+    if (res.error) { msg.textContent = res.error.message; send.disabled = false; return; }
+    showEcole();
+  });
+  box.append(form);
+}
+
+function choixOption() {
+  const box = ecoleBox();
+  box.append(el("h2", "Choisissez votre option"),
+    el("p", "⚠️ Ce choix est définitif : vous ne pourrez plus jamais changer d'option. Parlez-en avec un parent.", "card"),
+    el("p", "Contenu disponible aujourd'hui : la 1re année des humanités des options proposées ci-dessous.", "card"));
+  const select = el("select", "");
+  select.append(new Option("Choisir…", ""));
+  let group = null;
+  const dispo = S.optionsDispo || [];
+  S.options.filter(function (o) { return dispo.indexOf(o.id) >= 0; }).forEach(function (o) {
+    if (!group || group.label !== o.domaine) { group = document.createElement("optgroup"); group.label = o.domaine; select.append(group); }
+    group.append(new Option(o.nom, o.id));
+  });
+  const zone = el("div", ""), msg = el("p", "", "empty");
+  select.addEventListener("change", async function () {
+    zone.textContent = "";
+    const id = Number(select.value);
+    if (!id) return;
+    const res = await db.from("ecole_cours").select("nom, ordre").eq("option_id", id).order("ordre");
+    if (res.error || Number(select.value) !== id) return;
+    zone.textContent = "";
+    zone.append(el("p", "Cours : " + res.data.map(function (c) { return c.nom; }).join(", "), "card"));
+    zone.append(btn("Choisir cette option", function () {
+      zone.append(el("p", "Dernière confirmation : « " + select.selectedOptions[0].text + " » pour toute la suite ?", "card"),
+        btn("Oui, confirmer définitivement", async function () {
+          const r = await db.rpc("ecole_choisir_option", { p_option: id });
+          if (r.error) { msg.textContent = r.error.message; return; }
+          showEcole();
+        }));
+      this.disabled = true;
+    }));
+  });
+  box.append(select, zone, msg);
+  box.append(btn("Mes bulletins", mesBulletins, "btn alt"));
+}
+
+function note(c, p) { return S.notes.find(function (n) { return n.cours_id === c && n.periode === p; }); }
+function lecon(c, p) { return S.lecons.find(function (l) { return l.cours_id === c && l.periode === p && l.classe === S.eleve.classe; }); }
+function ouvert(p) { return S.test || S.jour >= (p - 1) * 20 + 1; }
+
+function nomOption() {
+  const o = S.options.find(function (x) { return x.id === S.eleve.option_id; });
+  return o ? o.nom : null;
+}
+
+function accueilClasse() {
+  const box = ecoleBox();
+  box.append(el("h2", "🏫 " + CLASSES[S.eleve.classe - 1]));
+  if (nomOption()) box.append(el("p", "Option : " + nomOption(), "empty"));
+  box.append(el("p", "Jour " + Math.min(S.jour, 60) + " sur 60. Il faut 60 % pour monter de classe." +
+    (S.test ? " (Mode test : toutes les périodes sont ouvertes.)" : ""), "empty"));
+  box.append(btn("📄 Mon bulletin", bulletinEnCours), btn("Bulletins enregistrés", mesBulletins, "btn alt"));
+  S.cours.forEach(function (c) {
+    const card = el("div", "", "card cours");
+    card.append(el("b", c.nom));
+    const row = el("div", "", "periodes");
+    [1, 2, 3].forEach(function (p) {
+      const n = note(c.id, p);
+      const b = btn("P" + p + (n ? " · " + Number(n.points) + "/20" : ouvert(p) ? "" : " 🔒"),
+        function () { ouvrirLecon(c, p); }, "badge" + (n ? " on" : ""));
+      b.disabled = !lecon(c.id, p) || !ouvert(p);
+      row.append(b);
+    });
+    card.append(row);
+    if ([1, 2, 3].some(function (p) { return lecon(c.id, p); })) box.append(card);
+  });
+  box.append(btn("Terminer la classe", terminer), el("p", "", "empty"));
+  box.lastChild.id = "fin-msg";
+  box.append(btn("Modifier mes coordonnées", ficheForm, "btn alt"));
+}
+
+async function ouvrirLecon(c, p) {
+  const l = lecon(c.id, p), box = ecoleBox();
+  box.append(btn("← Ma classe", accueilClasse, "badge"), el("h2", c.nom + " · Période " + p));
+  const avant = S.lecons.filter(function (x) { return x.cours_id === c.id && x.classe === S.eleve.classe - 1; })
+    .sort(function (a, b) { return a.periode - b.periode; });
+  if (p === 1 && avant.length) {
+    box.append(el("p", "🔁 Rappel de l'année passée :\n" +
+      avant.map(function (x) { return "• " + x.titre + " : " + x.contenu; }).join("\n"), "card pre"));
+  }
+  box.append(el("h2", l.titre), el("p", l.contenu, "card pre"));
+  const n = note(c.id, p);
+  if (n) { box.append(el("h2", "Résultat : " + Number(n.points) + "/20"), correction(n.details)); return; }
+  const zone = el("div", "");
+  box.append(zone);
+  zone.append(btn("📝 Passer l'examen (un seul essai)", async function () {
+    zone.textContent = "Chargement…";
+    const res = await db.from("ecole_questions").select("id, question, choix, ordre").eq("lecon_id", l.id).order("ordre");
+    if (res.error) { zone.textContent = res.error.message; return; }
+    zone.textContent = "";
+    const form = el("form", ""), msg = el("p", "", "empty");
+    res.data.forEach(function (q, i) {
+      const block = el("div", "", "card cours");
+      block.append(el("b", (i + 1) + ". " + q.question));
+      q.choix.forEach(function (t, j) {
+        const label = el("label", "", "check"), input = document.createElement("input");
+        input.type = "radio"; input.name = "e" + q.id; input.value = j; input.required = true;
+        label.append(input, el("span", t));
+        block.append(label);
+      });
+      form.append(block);
+    });
+    const send = el("button", "Envoyer mes réponses", "btn");
+    form.append(send, msg);
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      const answers = {};
+      res.data.forEach(function (q) { answers[q.id] = Number(form.querySelector('input[name="e' + q.id + '"]:checked').value); });
+      send.disabled = true;
+      msg.textContent = "Correction…";
+      const r = await db.rpc("ecole_passer", { p_lecon: l.id, p_reponses: answers });
+      if (r.error) { msg.textContent = r.error.message; send.disabled = false; return; }
+      S.notes.push({ cours_id: c.id, periode: p, points: r.data.points, details: r.data.details });
+      ouvrirLecon(c, p);
+    });
+    zone.append(form);
+  }));
+}
+
+async function terminer() {
+  const msg = $("fin-msg");
+  msg.textContent = "Calcul…";
+  const res = await db.rpc("ecole_terminer");
+  if (res.error) { msg.textContent = res.error.message; return; }
+  const box = ecoleBox(), r = res.data;
+  box.append(el("h2", r.reussi ? "🎉 Vous avez réussi !" : "Classe à reprendre"),
+    el("p", "Pourcentage : " + r.pourcentage + " %. Votre bulletin est enregistré.", "card"),
+    btn("Voir mes bulletins", mesBulletins), btn("Continuer", showEcole, "btn alt"));
+}
+
+function tableauBulletin(b, classe) {
+  const wrap = el("div", "", "bulletin");
+  const age = b.naissance ? new Date(b.naissance).toLocaleDateString("fr-FR") : "";
+  wrap.append(el("h3", "J'APPRENDS TOUT · BULLETIN"), el("p", "DOCUMENT NON OFFICIEL", "rouge"),
+    el("p", "Élève : " + [b.nom, b.postnom, b.prenom].filter(Boolean).join(" ")),
+    el("p", "Né(e) le " + age + " · " + b.ville + ", " + b.pays),
+    el("p", "Classe : " + CLASSES[classe - 1] + (b.option ? " · " + b.option : "")));
+  const scroll = el("div", "", "scroll"), t = el("table", "");
+  const row = function (cells, tag) {
+    const tr = el("tr", "");
+    cells.forEach(function (c) { tr.append(el(tag || "td", c === null || c === undefined ? "" : String(c))); });
+    t.append(tr);
+  };
+  row(["Cours", "Max P1", "P1", "Max P2", "P2", "Max P3", "P3", "Max", "Total"], "th");
+  const sum = [0, 0, 0];
+  b.lignes.forEach(function (l) {
+    [l.p1, l.p2, l.p3].forEach(function (v, i) { sum[i] += Number(v || 0); });
+    row([l.cours, 20, l.p1, 20, l.p2, 20, l.p3, 60, l.total]);
+  });
+  const m = b.lignes.length * 20;
+  row(["TOTAL", m, sum[0], m, sum[1], m, sum[2], m * 3, b.total]);
+  const pct = function (v, max) { return max ? (v * 100 / max).toFixed(1) + " %" : ""; };
+  row(["POURCENTAGE", "", pct(sum[0], m), "", pct(sum[1], m), "", pct(sum[2], m), "", pct(b.total, m * 3)]);
+  scroll.append(t);
+  wrap.append(scroll);
+  if (b.reussi !== undefined) wrap.append(el("p", "Décision : " + (b.reussi ? "Réussi" : "À reprendre")));
+  return wrap;
+}
+
+function bulletinEnCours() {
+  const box = ecoleBox();
+  const lignes = S.cours.map(function (c) {
+    const v = [1, 2, 3].map(function (p) { const n = note(c.id, p); return n ? Number(n.points) : null; });
+    return { cours: c.nom, p1: v[0], p2: v[1], p3: v[2], total: v[0] + v[1] + v[2] };
+  });
+  const total = lignes.reduce(function (s, l) { return s + l.total; }, 0);
+  box.append(btn("← Ma classe", accueilClasse, "badge"), el("p", "Bulletin en cours (glissez le tableau vers la gauche).", "empty"),
+    tableauBulletin(Object.assign({ option: nomOption(), lignes: lignes, total: total }, S.fiche), S.eleve.classe));
+}
+
+async function mesBulletins() {
+  const res = await db.from("ecole_bulletins").select("classe, contenu, cree_le").order("session", { ascending: false });
+  const box = ecoleBox();
+  box.append(btn("← Retour", showEcole, "badge"), el("h2", "Bulletins enregistrés"));
+  if (res.error) { box.append(el("p", res.error.message, "card")); return; }
+  if (!res.data.length) box.append(el("p", "Aucun bulletin pour le moment.", "card empty"));
+  res.data.forEach(function (x) {
+    box.append(el("p", new Date(x.cree_le).toLocaleDateString("fr-FR"), "empty"), tableauBulletin(x.contenu, x.classe));
+  });
+}
+
+function attestation() {
+  const box = ecoleBox(), f = S.fiche;
+  box.append(el("h2", "🎓 Attestation de parcours"), el("p", "DOCUMENT NON OFFICIEL", "rouge"),
+    el("p", [f.nom, f.postnom, f.prenom].filter(Boolean).join(" ") + " a terminé le parcours « " + nomOption() +
+      " » sur J'Apprends Tout, jusqu'au niveau L3.", "card"),
+    el("p", "Cette attestation n'est pas un diplôme. Elle ne permet pas d'exercer un métier.", "card"),
+    btn("Mes bulletins", mesBulletins));
+}
+
+document.querySelector('nav [data-go="ecole"]').addEventListener("click", showEcole);
+
+/* ---------- LECTURE À VOIX HAUTE ---------- */
+const listen = el("button", "🔊 Écouter", "");
+listen.type = "button";
+listen.id = "listen";
+document.body.append(listen);
+let speaking = false;
+
+const NATIF = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const P = NATIF ? window.Capacitor.Plugins : {};
+
+function stopSpeaking() {
+  speaking = false;
+  if (NATIF) P.TextToSpeech.stop().catch(function () {});
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  listen.textContent = "🔊 Écouter";
+}
+
+listen.addEventListener("click", function () {
+  if (!NATIF && !window.speechSynthesis) { listen.textContent = "Voix indisponible : ouvrez dans Chrome"; return; }
+  if (speaking) return stopSpeaking();
+  const page = document.querySelector(".page.active");
+  const text = page.innerText.replace(/\p{Extended_Pictographic}/gu, " ").replace(/←\s*[^\n]*/g, " ");
+  const parts = text.match(/[^.!?\n]{1,180}([.!?\n]|\s|$)/g) || [];
+  const queue = parts.map(function (p) { return p.trim(); }).filter(Boolean);
+  if (!queue.length) return;
+  speaking = true;
+  listen.textContent = "⏹ Arrêter";
+  if (NATIF) { lireAvecTelephone(queue); return; }
+  queue.forEach(function (p, i) {
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = "fr-FR";
+    u.rate = 0.95;
+    if (i === queue.length - 1) u.onend = stopSpeaking;
+    speechSynthesis.speak(u);
+  });
+});
+
+let lecture = 0;
+async function lireAvecTelephone(queue) {
+  const tour = ++lecture;
+  try {
+    for (const p of queue) {
+      if (!speaking || tour !== lecture) return;
+      await P.TextToSpeech.speak({ text: p, lang: "fr-FR", rate: 0.95 });
+    }
+    if (tour === lecture) stopSpeaking();
+  } catch (e) {
+    if (speaking && tour === lecture) { speaking = false; listen.textContent = "Voix française absente du téléphone"; }
+  }
+}
+
+const baseGo = go;
+go = function (page) { stopSpeaking(); baseGo(page); };
+const baseBox = ecoleBox;
+ecoleBox = function () { stopSpeaking(); return baseBox(); };
+
+/* ---------- TABLEAU DE BORD, BADGES, ENTRAÎNEMENT ---------- */
+const baseAccueil = accueilClasse;
+accueilClasse = async function () {
+  baseAccueil();
+  const box = $("ecole-box"), board = el("div", "Chargement du tableau de bord…", "card cours");
+  box.insertBefore(board, box.children[1]);
+  const r = await Promise.all([
+    db.from("ecole_notes").select("cours_id, periode, points, fait_le"),
+    db.from("ecole_reglages").select("limite_examens").maybeSingle()
+  ]);
+  if (r[0].error || r[1].error) { board.textContent = "Tableau de bord : lancez les nouveaux scripts SQL."; return; }
+  const all = r[0].data, day = function (d) { return new Date(d).toLocaleDateString("fr-CA", { timeZone: "Africa/Kinshasa" }); };
+  const today = all.filter(function (n) { return day(n.fait_le) === day(Date.now()); }).length;
+  const avg = S.notes.length ? (S.notes.reduce(function (s, n) { return s + Number(n.points); }, 0) / S.notes.length).toFixed(1) + "/20" : "pas encore de note";
+  const weak = S.cours.filter(function (c) { return S.notes.some(function (n) { return n.cours_id === c.id && Number(n.points) < 12; }); })
+    .map(function (c) { return c.nom; });
+  const badges = [];
+  if (all.length) badges.push("🥉 Premier examen");
+  if (all.some(function (n) { return Number(n.points) === 20; })) badges.push("⭐ 20/20");
+  if (all.length >= 10) badges.push("🥈 10 examens");
+  if (all.length >= 24) badges.push("🥇 24 examens");
+  if (S.eleve.classe > 1) badges.push("🎓 Classe réussie");
+  board.textContent = "";
+  board.append(el("b", "📊 Tableau de bord"),
+    el("small", "Jours restants : " + Math.max(0, 60 - S.jour)),
+    el("small", "Moyenne : " + avg),
+    el("small", "À revoir : " + (weak.join(", ") || "rien pour le moment")),
+    el("small", "Examens encore possibles aujourd'hui : " + Math.max(0, r[1].data.limite_examens - today)),
+    el("small", "Badges : " + (badges.join(" · ") || "aucun pour le moment")));
+  board.append(btn("🔁 S'entraîner", entrainement, "btn"), btn("👪 Résumé pour les parents", function () {
+    const b = ecoleBox();
+    b.append(btn("← Ma classe", accueilClasse, "badge"), el("h2", "👪 Pour les parents"),
+      el("p", [S.fiche.prenom, S.fiche.nom].join(" ") + " est en " + CLASSES[S.eleve.classe - 1] + ".", "card"),
+      el("p", "Moyenne : " + avg + " · Examens passés dans cette classe : " + S.notes.length, "card"),
+      el("p", "À revoir ensemble : " + (weak.join(", ") || "rien pour le moment"), "card"),
+      btn("📄 Voir le bulletin", bulletinEnCours));
+  }, "btn alt"));
+};
+
+async function entrainement() {
+  const done = S.notes.filter(function (n) { return n.details; });
+  const box = ecoleBox();
+  box.append(btn("← Ma classe", accueilClasse, "badge"), el("h2", "🔁 Entraînement"));
+  if (!done.length) { box.append(el("p", "Passez d'abord un examen : l'entraînement reprend ses questions, sans changer vos notes.", "card")); return; }
+  const msg = el("p", "Chargement…", "card");
+  box.append(msg);
+  const limit = await db.rpc("ecole_entrainer");
+  if (limit.error) { msg.textContent = limit.error.message; return; }
+  const n = done[Math.floor(Math.random() * done.length)];
+  const l = lecon(n.cours_id, n.periode);
+  const res = await db.from("ecole_questions").select("question, choix, ordre").eq("lecon_id", l.id).order("ordre");
+  if (res.error) { msg.textContent = res.error.message; return; }
+  msg.textContent = l.titre + " · entraînements restants aujourd'hui : " + limit.data;
+  res.data.forEach(function (q) {
+    const fix = n.details.find(function (d) { return d.question === q.question; });
+    if (!fix) return;
+    const card = el("div", "", "card cours"), answer = el("small", "");
+    card.append(el("b", q.question));
+    q.choix.forEach(function (c) {
+      card.append(btn(c, function () { answer.textContent = c === fix.bonne ? "✅ Juste !" : "❌ Essayez encore."; }, "badge"), el("span", " "));
+    });
+    card.append(answer);
+    box.append(card);
+  });
+}
+
+/* ---------- BULLETIN EN IMAGE ---------- */
+const baseTableau = tableauBulletin;
+tableauBulletin = function (b, classe) {
+  const wrap = baseTableau(b, classe);
+  wrap.append(btn(NATIF ? "📤 Partager le bulletin" : "⬇️ Télécharger en image", function () {
+    const rows = Array.from(wrap.querySelectorAll("tr")).map(function (tr) {
+      return Array.from(tr.children).map(function (c) { return c.textContent; });
+    });
+    const head = Array.from(wrap.querySelectorAll(":scope > h3, :scope > p")).map(function (p) { return p.textContent; });
+    const canvas = document.createElement("canvas");
+    canvas.width = 1100;
+    canvas.height = 80 + head.length * 30 + rows.length * 30;
+    const g = canvas.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = "#0b1433"; g.strokeStyle = "#132a5e"; g.font = "18px sans-serif";
+    head.forEach(function (t, i) { g.fillText(t, 20, 35 + i * 30); });
+    const top = 30 + head.length * 30, widths = [380, 80, 80, 80, 80, 80, 80, 80, 90];
+    rows.forEach(function (r, i) {
+      let x = 20;
+      r.forEach(function (t, j) {
+        g.strokeRect(x, top + i * 30, widths[j], 30);
+        g.fillText(t, x + 6, top + i * 30 + 21, widths[j] - 10);
+        x += widths[j];
+      });
+    });
+    if (NATIF) { partagerImage(canvas); return; }
+    const a = document.createElement("a");
+    a.download = "bulletin.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  }, "btn"));
+  return wrap;
+};
+
+async function partagerImage(canvas) {
+  try {
+    const f = await P.Filesystem.writeFile({ path: "bulletin.png", directory: "CACHE", data: canvas.toDataURL("image/png").split(",")[1] });
+    await P.Share.share({ title: "Mon bulletin", files: [f.uri], dialogTitle: "Partager mon bulletin" });
+  } catch (e) {
+    if (!/cancel/i.test(String(e && e.message))) alert("Partage impossible : " + (e && e.message));
+  }
+}
+
+const baseFiche = ficheForm;
+ficheForm = function () {
+  baseFiche();
+  $("ecole-box").append(el("p", "ℹ️ L'administrateur de l'application peut voir vos coordonnées, vos notes et vos activités.", "card"));
+};
+
+/* ---------- MOT DE PASSE ---------- */
+const pw = el("form", "");
+pw.innerHTML = '<label>Nouveau mot de passe<input type="password" minlength="8" required></label><button class="btn">Changer le mot de passe</button><p class="empty"></p>';
+$("f-profil").after(pw);
+pw.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const input = pw.querySelector("input"), out = pw.querySelector("p");
+  const res = await db.auth.updateUser({ password: input.value });
+  out.textContent = res.error ? "Erreur : " + res.error.message : "✅ Mot de passe changé.";
+  input.value = "";
+});
+
+/* ---------- ADMINISTRATEUR ---------- */
+const adminButton = btn("🛠️ Administration", function () { go("admin"); adminHome(); }, "btn");
+adminButton.hidden = true;
+pw.after(adminButton);
+
+const baseProfile = showProfile;
+showProfile = async function () {
+  adminButton.hidden = true;
+  pw.hidden = !user;
+  if (!user) { $("admin-box").textContent = ""; }
+  await baseProfile();
+  if (!user) return;
+  const res = await db.rpc("est_admin");
+  adminButton.hidden = res.data !== true;
+};
+
+function adminBox(title, back) {
+  const box = $("admin-box");
+  box.textContent = "";
+  box.append(btn("← Retour", back || function () { go("profil"); }, "badge"), el("h2", title));
+  window.scrollTo(0, 0);
+  return box;
+}
+const date = function (d) { return d ? new Date(d).toLocaleString("fr-FR") : "jamais"; };
+
+async function adminHome() {
+  const box = adminBox("🛠️ Administration");
+  box.append(btn("➕ Ajouter ou modifier une leçon", adminLecon), btn("⚙️ Limites et mode test", adminReglages, "btn alt"));
+  const res = await db.rpc("admin_liste");
+  if (res.error) { box.append(el("p", res.error.message, "card")); return; }
+  box.append(el("h2", res.data.length + " utilisateur(s)"));
+  res.data.forEach(function (u) {
+    const b = btn("", function () { adminEleve(u); }, "card cours");
+    b.append(el("b", u.nom || u.email), el("small", u.email),
+      el("small", (u.classe ? CLASSES[u.classe - 1] : "pas inscrit à l'école") + " · " + u.examens + " examen(s)" +
+        (u.moyenne !== null ? " · moyenne " + u.moyenne + "/20" : "")),
+      el("small", "Dernière connexion : " + date(u.vu)));
+    box.append(b);
+  });
+}
+
+async function adminEleve(u) {
+  const box = adminBox(u.nom || u.email, adminHome);
+  const res = await db.rpc("admin_eleve", { p_user: u.id });
+  if (res.error) { box.append(el("p", res.error.message, "card")); return; }
+  const d = res.data;
+  box.append(el("p", "E-mail : " + u.email + "\nInscrit le " + date(u.inscrit) +
+    (d.fiche ? "\nNé(e) le " + d.fiche.naissance + " · " + d.fiche.ville + ", " + d.fiche.pays : ""), "card pre"));
+  box.append(el("h2", "Notes de l'école"));
+  d.notes.forEach(function (n) {
+    const b = btn(n.cours + " P" + n.periode + " : " + n.points + "/20 · " + date(n.quand), function () {
+      if (b.nextSibling && b.nextSibling.dataset.fix) b.nextSibling.remove();
+      else { const c = correction(n.details); c.dataset.fix = "1"; b.after(c); }
+    }, "card cours");
+    box.append(b);
+  });
+  box.append(el("h2", "Bulletins"));
+  d.bulletins.forEach(function (x) { box.append(tableauBulletin(x.contenu, x.classe)); });
+  box.append(el("h2", "Toutes les actions"));
+  d.journal.forEach(function (j) { box.append(el("p", date(j.quand) + " · " + j.action + (j.detail ? " : " + j.detail : ""), "card cours")); });
+}
+
+async function adminReglages() {
+  const box = adminBox("⚙️ Limites et mode test", adminHome);
+  const res = await db.from("ecole_reglages").select("mode_test, limite_examens, limite_entrainements").maybeSingle();
+  if (res.error) { box.append(el("p", res.error.message, "card")); return; }
+  const form = el("form", "");
+  form.innerHTML = '<label>Examens de l\'école par jour<input name="ex" type="number" min="1" max="30" required></label>' +
+    '<label>Entraînements par jour<input name="tr" type="number" min="0" max="50" required></label>' +
+    '<label class="check"><input name="test" type="checkbox"> Mode test (les 3 périodes sont ouvertes sans attendre)</label>' +
+    '<button class="btn">Enregistrer</button><p class="empty"></p>';
+  form.ex.value = res.data.limite_examens;
+  form.tr.value = res.data.limite_entrainements;
+  form.test.checked = res.data.mode_test;
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const r = await db.rpc("admin_reglages", { p_test: form.test.checked, p_examens: Number(form.ex.value), p_entrainements: Number(form.tr.value) });
+    form.querySelector("p").textContent = r.error ? r.error.message : "✅ Enregistré.";
+  });
+  box.append(form);
+}
+
+async function adminLecon() {
+  const box = adminBox("➕ Leçon", adminHome);
+  const r = await Promise.all([db.from("ecole_options").select("id, nom").order("id"), db.from("ecole_cours").select("id, option_id, nom, ordre").order("ordre")]);
+  if (r[0].error || r[1].error) { box.append(el("p", "Erreur de chargement.", "card")); return; }
+  const form = el("form", "");
+  let html = '<label>Option<select name="option"><option value="">Secondaire (cours généraux)</option></select></label>' +
+    '<label>Cours<select name="cours"></select></label><label>Classe<select name="classe"></select></label>' +
+    '<label>Période<select name="periode"><option>1</option><option>2</option><option>3</option></select></label>' +
+    '<label>Titre<input name="titre" required></label><label>Leçon<textarea name="contenu" rows="10" required></textarea></label>' +
+    '<p class="empty">Questions de l\'examen : remplissez-en 5. Laissez tout vide pour garder les questions actuelles.</p>';
+  for (let i = 1; i <= 5; i++) {
+    html += '<div class="card cours"><b>Question ' + i + '</b><input name="q' + i + '" placeholder="Question">' +
+      '<input name="b' + i + '" placeholder="Bonne réponse"><input name="f' + i + '" placeholder="Fausse réponse 1">' +
+      '<input name="g' + i + '" placeholder="Fausse réponse 2"></div>';
+  }
+  form.innerHTML = html + '<button class="btn">Enregistrer la leçon</button><p class="empty" id="a-msg"></p>';
+  r[0].data.forEach(function (o) { form.option.append(new Option(o.nom, o.id)); });
+  const fill = function () {
+    const opt = form.option.value ? Number(form.option.value) : null;
+    form.cours.textContent = ""; form.classe.textContent = "";
+    r[1].data.filter(function (c) { return c.option_id === opt; }).forEach(function (c) { form.cours.append(new Option(c.nom, c.id)); });
+    CLASSES.forEach(function (n, i) { if (opt ? i >= 3 : i < 3) form.classe.append(new Option(n, i + 1)); });
+    current_();
+  };
+  const current_ = async function () {
+    const res = await db.from("ecole_lecons").select("titre, contenu").eq("cours_id", Number(form.cours.value))
+      .eq("classe", Number(form.classe.value)).eq("periode", Number(form.periode.value)).maybeSingle();
+    form.titre.value = res.data ? res.data.titre : "";
+    form.contenu.value = res.data ? res.data.contenu : "";
+  };
+  form.option.addEventListener("change", fill);
+  [form.cours, form.classe, form.periode].forEach(function (s) { s.addEventListener("change", current_); });
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const questions = [];
+    for (let i = 1; i <= 5; i++) {
+      const q = { q: form["q" + i].value.trim(), bonne: form["b" + i].value.trim(), faux1: form["f" + i].value.trim(), faux2: form["g" + i].value.trim() };
+      if (q.q || q.bonne || q.faux1 || q.faux2) questions.push(q);
+    }
+    const res = await db.rpc("admin_lecon", { p_cours: Number(form.cours.value), p_classe: Number(form.classe.value),
+      p_periode: Number(form.periode.value), p_titre: form.titre.value, p_contenu: form.contenu.value, p_questions: questions });
+    $("a-msg").textContent = res.error ? res.error.message : "✅ Leçon enregistrée.";
+  });
+  box.append(form);
+  fill();
+}
+
+/* ---------- PETITS OUTILS ---------- */
+function garder(cle, val) { try { localStorage.setItem(cle, JSON.stringify(val)); } catch (e) {} }
+function lire(cle, defaut) { try { return JSON.parse(localStorage.getItem(cle)) || defaut; } catch (e) { return defaut; } }
+function bloc(titre) { const d = el("div", "", "card cours"); if (titre) d.append(el("b", titre)); return d; }
+
+/* ---------- AFFICHAGE : MODE CLAIR ET TAILLE DU TEXTE ---------- */
+const reglage = lire("jat_affichage", { clair: false, taille: 100 });
+function appliquer() {
+  document.body.classList.toggle("clair", !!reglage.clair);
+  document.documentElement.style.fontSize = reglage.taille + "%";
+  garder("jat_affichage", reglage);
+}
+const affichage = bloc("🎨 Affichage");
+affichage.append(btn("Mode clair / sombre", function () { reglage.clair = !reglage.clair; appliquer(); }, "badge"), el("span", " "),
+  btn("A−", function () { reglage.taille = Math.max(90, reglage.taille - 10); appliquer(); }, "badge"), el("span", " "),
+  btn("A+", function () { reglage.taille = Math.min(150, reglage.taille + 10); appliquer(); }, "badge"));
+$("profil").append(affichage);
+appliquer();
+
+/* ---------- HORS CONNEXION ---------- */
+if (!window.Capacitor && "serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(function () {});
+const horsZone = bloc("📥 Leçons disponibles hors connexion"), horsListe = el("div", "");
+horsZone.append(el("small", "Les leçons que vous ouvrez, et celles de votre classe, sont gardées sur ce téléphone."), horsListe,
+  btn("Voir mes leçons gardées", voirHorsLigne, "badge"));
+$("apprendre").append(horsZone);
+function voirHorsLigne() {
+  horsListe.textContent = "";
+  const toutes = lire("jat_classe", []).concat(lire("jat_lecons", []));
+  if (!toutes.length) horsListe.append(el("small", "Aucune leçon gardée pour le moment."));
+  toutes.forEach(function (l) {
+    const texte = el("p", l.texte, "pre"); texte.hidden = true;
+    horsListe.append(btn(l.titre, function () { texte.hidden = !texte.hidden; }, "badge"), texte);
+  });
+}
+const goAvantHors = go;
+go = function (page) {
+  goAvantHors(page);
+  if (page !== "lecon") return;
+  const l = { titre: $("l-title").textContent, texte: $("l-text").textContent };
+  garder("jat_lecons", [l].concat(lire("jat_lecons", []).filter(function (x) { return x.titre !== l.titre; })).slice(0, 40));
+};
+
+/* ---------- SIGNALER UNE ERREUR ---------- */
+function signalement(cible) {
+  const d = el("div", ""), zone = el("div", ""), t = document.createElement("textarea"), m = el("small", "");
+  t.rows = 3; t.maxLength = 500; t.placeholder = "Expliquez l'erreur…"; zone.hidden = true;
+  zone.append(t, btn("Envoyer", async function () {
+    if (!user) { m.textContent = "Connectez-vous pour signaler."; return; }
+    const r = await db.rpc("signaler", { p_cible: cible(), p_message: t.value });
+    m.textContent = r.error ? r.error.message : "✅ Merci, signalement envoyé.";
+    if (!r.error) t.value = "";
+  }, "badge"), m);
+  d.append(btn("⚠️ Signaler une erreur", function () { zone.hidden = !zone.hidden; m.textContent = ""; }, "badge"), zone);
+  return d;
+}
+$("lecon").append(signalement(function () { return "Académie : " + $("l-title").textContent; }));
+const ouvrirAvant = ouvrirLecon;
+ouvrirLecon = async function (c, p) {
+  await ouvrirAvant(c, p);
+  $("ecole-box").append(signalement(function () { return "École, classe " + S.eleve.classe + " : " + c.nom + " P" + p; }));
+};
+
+/* ---------- MES ERREURS ---------- */
+async function mesErreurs() {
+  const box = ecoleBox();
+  box.append(btn("← Ma classe", accueilClasse, "badge"), el("h2", "📌 Mes erreurs"));
+  let nombre = 0;
+  for (const n of S.notes) {
+    const faux = (n.details || []).filter(function (d) { return !d.juste; });
+    if (!faux.length) continue;
+    const l = lecon(n.cours_id, n.periode);
+    const r = await db.from("ecole_questions").select("question, choix").eq("lecon_id", l.id);
+    if (r.error) { box.append(el("p", r.error.message, "card")); return; }
+    faux.forEach(function (d) {
+      const q = r.data.find(function (x) { return x.question === d.question; });
+      if (!q) return;
+      nombre++;
+      const carte = bloc(d.question), retour = el("small", "");
+      carte.append(el("small", l.titre + " · votre réponse à l'examen : " + (d.reponse || "aucune")));
+      q.choix.forEach(function (c) {
+        carte.append(btn(c, function () { retour.textContent = c === d.bonne ? "✅ Bravo, c'est corrigé !" : "❌ Relisez la leçon et réessayez."; }, "badge"), el("span", " "));
+      });
+      carte.append(retour);
+      box.append(carte);
+    });
+  }
+  if (!nombre) box.append(el("p", "Aucune erreur à revoir dans cette classe. 🎉", "card"));
+}
+const accueilAvant = accueilClasse;
+accueilClasse = async function () {
+  garder("jat_classe", S.lecons.filter(function (l) { return l.classe === S.eleve.classe; }).map(function (l) {
+    return { titre: l.titre, texte: l.contenu };
+  }));
+  const fini = accueilAvant();
+  $("ecole-box").append(btn("📌 Revoir mes erreurs", mesErreurs, "btn"));
+  await fini;
+};
+
+/* ---------- SÉRIE DE JOURS ---------- */
+const serie = el("p", "", "card");
+serie.hidden = true;
+$("accueil").insertBefore(serie, $("status"));
+
+/* ---------- CONFIDENTIALITÉ ET ACCORD DU PARENT ---------- */
+const lien = el("a", "🔒 Politique de confidentialité", "badge");
+lien.href = "confidentialite.html";
+$("profil").append(lien);
+const mineur = el("label", "Si vous avez moins de 18 ans : nom et téléphone ou e-mail du parent");
+const champParent = document.createElement("input");
+champParent.maxLength = 120;
+mineur.append(champParent);
+const age = el("label", "Âge");
+const champAge = document.createElement("input");
+champAge.type = "number"; champAge.min = 7; champAge.max = 120; champAge.inputMode = "numeric";
+age.append(champAge);
+$("accord").closest("label").before(age, mineur);
+$("accord").closest("label").lastChild.textContent = " J'accepte la politique de confidentialité. Si je suis mineur, mon parent est avec moi et l'accepte aussi.";
+$("f-auth").addEventListener("submit", function (e) {
+  if (!e.submitter || e.submitter.value !== "inscription") return;
+  const a = Number(champAge.value);
+  let erreur = "";
+  if (!(a >= 7 && a <= 120)) erreur = "Indiquez votre âge (7 ans minimum).";
+  else if (a < 18 && champParent.value.trim().length < 5) erreur = "Un parent doit indiquer son nom et son contact.";
+  if (erreur) { e.preventDefault(); e.stopImmediatePropagation(); say(erreur); }
+}, true);
+
+/* ---------- MOT DE PASSE OUBLIÉ ---------- */
+const retourSite = location.origin + location.pathname;
+const oubli = btn("Mot de passe oublié ?", async function () {
+  const email = $("email").value.trim();
+  if (!email) { say("Écrivez d'abord votre e-mail."); return; }
+  const r = await db.auth.resetPasswordForEmail(email, { redirectTo: retourSite });
+  say(r.error ? french(r.error) : "📧 Si ce compte existe, un lien a été envoyé à cet e-mail.");
+}, "badge");
+$("f-auth").append(oubli);
+if (db) db.auth.onAuthStateChange(function (event) {
+  if (event !== "PASSWORD_RECOVERY") return;
+  setTimeout(function () { go("profil"); say("Choisissez votre nouveau mot de passe ci-dessous."); pw.hidden = false; pw.querySelector("input").focus(); }, 300);
+});
+
+/* ---------- ATTESTATION VÉRIFIABLE ---------- */
+const attestationAvant = attestation;
+attestation = function () {
+  attestationAvant();
+  const p = el("p", "Code de vérification : …", "card");
+  $("ecole-box").append(p);
+  db.rpc("attestation_code").then(function (r) { p.textContent = r.error ? r.error.message : "Code de vérification : " + r.data; });
+};
+const verif = bloc("🔎 Vérifier une attestation"), codeV = document.createElement("input"), resV = el("small", "");
+codeV.placeholder = "Code de 12 caractères"; codeV.maxLength = 12;
+verif.append(codeV, btn("Vérifier", async function () {
+  if (!db) { resV.textContent = "Connexion Internet nécessaire."; return; }
+  const r = await db.rpc("verifier_attestation", { p_code: codeV.value });
+  resV.textContent = r.error ? r.error.message : !r.data ? "❌ Code inconnu." :
+    "✅ " + r.data.nom + " · " + r.data.parcours + " · " + r.data.date + " (document non officiel)";
+}, "badge"), resV);
+$("profil").append(verif);
+
+/* ---------- SUPPRIMER MON COMPTE ---------- */
+const suppr = bloc("🗑️ Supprimer mon compte"), zoneS = el("div", ""), mot = document.createElement("input"), resS = el("small", "");
+mot.placeholder = "Écrivez SUPPRIMER"; zoneS.hidden = true;
+zoneS.append(el("small", "Toutes vos notes et bulletins seront effacés. C'est définitif."), mot,
+  btn("Effacer définitivement", async function () {
+    if (mot.value.trim() !== "SUPPRIMER") { resS.textContent = "Écrivez SUPPRIMER en majuscules."; return; }
+    const r = await db.rpc("supprimer_compte");
+    if (r.error) { resS.textContent = r.error.message; return; }
+    try { localStorage.removeItem("jat_classe"); localStorage.removeItem("jat_lecons"); } catch (e) {}
+    await db.auth.signOut({ scope: "local" });
+    mot.value = ""; say("Compte supprimé.");
+  }, "badge"), resS);
+suppr.append(btn("Je veux supprimer mon compte", function () { zoneS.hidden = !zoneS.hidden; }, "badge"), zoneS);
+suppr.hidden = true;
+$("profil").append(suppr);
+const profilAvant = showProfile;
+showProfile = async function () {
+  suppr.hidden = !user; zoneS.hidden = true; serie.hidden = true;
+  await profilAvant();
+  if (!user) return;
+  const r = await db.rpc("ma_serie");
+  if (r.error) return;
+  serie.textContent = "🔥 Série : " + r.data + (r.data > 1 ? " jours de suite. Continuez !" : " jour. Revenez demain !");
+  serie.hidden = false;
+};
+
+/* ---------- ADMIN : SIGNALEMENTS ET PARENTS ---------- */
+async function adminSignalements() {
+  const box = adminBox("⚠️ Signalements", adminHome);
+  const r = await db.rpc("admin_signalements");
+  if (r.error) { box.append(el("p", r.error.message, "card")); return; }
+  if (!r.data.length) box.append(el("p", "Aucun signalement à traiter.", "card"));
+  r.data.forEach(function (s) {
+    const c = bloc(s.cible);
+    c.append(el("p", s.message, "pre"), el("small", s.email + " · " + date(s.quand)),
+      btn("✅ Traité", async function () { await db.rpc("admin_traiter", { p_id: s.id }); adminSignalements(); }, "badge"));
+    box.append(c);
+  });
+}
+const adminAvant = adminHome;
+adminHome = async function () {
+  await adminAvant();
+  $("admin-box").append(btn("⚠️ Voir les signalements", adminSignalements, "btn"));
+};
+const eleveAvant = adminEleve;
+adminEleve = async function (u) {
+  await eleveAvant(u);
+  if (u.parent) $("admin-box").append(el("p", "Parent déclaré : " + u.parent, "card"));
+};
+
+/* ---------- À PROPOS ---------- */
+const apropos = bloc("ℹ️ À propos");
+apropos.append(el("p", "J'Apprends Tout : le savoir n'a pas de frontières."),
+  el("p", "Propriétaire et développeur : MATONDO MVULU ETHAN"),
+  el("small", "Les bulletins et attestations de l'application ne sont pas des documents officiels."));
+$("profil").append(apropos);
+
+/* ---------- EN LIGNE / HORS LIGNE ---------- */
+const reseau = el("span", "", "");
+reseau.id = "reseau";
+reseau.hidden = true;
+document.querySelector("header").append(reseau);
+let enLigne = null;
+function afficherReseau(ok) {
+  const retour = enLigne === false && ok;
+  enLigne = ok;
+  reseau.hidden = false;
+  $("status").hidden = !ok;
+  reseau.classList.toggle("off", !ok);
+  reseau.textContent = ok ? "🟢 En ligne" : "Hors ligne · accès limité";
+  if (retour) { if (db) load(); else location.reload(); }
+}
+// Le téléphone peut être « connecté » au Wi-Fi sans internet : on interroge vraiment le serveur.
+async function verifierReseau() {
+  if (!navigator.onLine) { afficherReseau(false); return; }
+  const stop = new AbortController(), attente = setTimeout(function () { stop.abort(); }, 8000);
+  try {
+    await fetch(SUPABASE_URL + "/auth/v1/health", { headers: { apikey: SUPABASE_KEY }, cache: "no-store", signal: stop.signal });
+    afficherReseau(true);
+  } catch (e) { afficherReseau(false); }
+  clearTimeout(attente);
+}
+window.addEventListener("online", verifierReseau);
+window.addEventListener("offline", verifierReseau);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) verifierReseau(); });
+setInterval(function () { if (!document.hidden) verifierReseau(); }, 30000);
+verifierReseau();
+
+/* ---------- MASQUER CE QUI N'EST PAS ENCORE UTILISABLE ---------- */
+const EMAILS_ACTIFS = false; // mettre true quand le service d'e-mail (SMTP) sera réglé
+oubli.hidden = !EMAILS_ACTIFS;
+$("e-langue").closest("label").hidden = true;
+$("e-langue").closest("label").nextElementSibling.hidden = true;
+verif.hidden = true; // à réafficher quand le parcours complet permettra d'obtenir une attestation
+const accueilComplet = accueilClasse;
+accueilClasse = async function () {
+  const fini = accueilComplet();
+  const vide = !S.cours.some(function (c) { return [1, 2, 3].some(function (p) { return lecon(c.id, p); }); });
+  if (vide) {
+    const box = $("ecole-box");
+    Array.from(box.querySelectorAll("button")).forEach(function (b) { if (b.textContent === "Terminer la classe") b.hidden = true; });
+    box.append(el("p", "🎉 Vous avez terminé toutes les classes disponibles. Bravo ! Vos bulletins restent enregistrés.", "card"));
+  }
+  await fini;
+};
+
+/* ---------- ADMIN : NOUVEAU MOT DE PASSE POUR UN ÉLÈVE ---------- */
+const eleveSansMdp = adminEleve;
+adminEleve = async function (u) {
+  await eleveSansMdp(u);
+  const c = bloc("🔑 Donner un nouveau mot de passe"), champ = document.createElement("input"), res = el("small", "");
+  champ.placeholder = "Nouveau mot de passe (8 caractères minimum)"; champ.maxLength = 72; champ.autocomplete = "off";
+  c.append(el("small", "Vérifiez d'abord que c'est bien cette personne (ou son parent) qui le demande."), champ,
+    btn("Enregistrer ce mot de passe", async function () {
+      const r = await db.rpc("admin_mot_de_passe", { p_user: u.id, p_mdp: champ.value });
+      res.textContent = r.error ? r.error.message : "✅ Fait. Transmettez-le à la personne, qui le changera dans Profil.";
+      if (!r.error) champ.value = "";
+    }, "badge"), res);
+  $("admin-box").append(c);
+};
+/* Aide affichée à la place de « Mot de passe oublié » tant que les e-mails ne sont pas réglés */
+if (!EMAILS_ACTIFS) {
+  const aide = el("a", "Mot de passe oublié ? Écrire à l'administrateur", "badge");
+  aide.href = "mailto:ethanmatondo32@gmail.com?subject=" + encodeURIComponent("Mot de passe oublié - J'Apprends Tout");
+  $("f-auth").append(aide);
+}
+
+/* ---------- EXAMENS RÉPARTIS SUR 60 JOURS (les dates viennent du serveur) ---------- */
+function joursAvant(lecon_id) {
+  const d = !S.test && S.cal && S.cal[lecon_id];
+  return d ? Math.max(0, Math.ceil((new Date(d) - Date.now()) / 86400000)) : 0;
+}
+const accueilSansDates = accueilClasse;
+accueilClasse = async function () {
+  if (!S.cal) { const r = await db.rpc("ecole_calendrier"); S.cal = (!r.error && r.data) || {}; }
+  const fini = accueilSansDates();
+  const box = $("ecole-box");
+  let ouverts = 0, prochain = 0;
+  box.querySelectorAll(".cours").forEach(function (carte) {
+    const titre = carte.querySelector("b"), c = titre && S.cours.find(function (x) { return x.nom === titre.textContent; });
+    if (!c) return;
+    carte.querySelectorAll(".periodes button").forEach(function (b, i) {
+      const l = lecon(c.id, i + 1);
+      if (!l || note(c.id, i + 1)) return;
+      const j = joursAvant(l.id);
+      if (!j) { if (!b.disabled) ouverts++; return; }
+      if (!prochain || j < prochain) prochain = j;
+      if (!b.disabled) b.textContent = "P" + (i + 1) + " ⏳ " + j + " j";
+    });
+  });
+  const total = Object.keys(S.cal).length;
+  if (total && !S.test) {
+    const info = el("p", "📅 " + total + " examens répartis sur 60 jours. À passer maintenant : " + ouverts +
+      (prochain ? ". Prochaine ouverture dans " + prochain + " jour(s)." : ".") +
+      " La classe se termine dès que tous vos examens sont faits.", "card");
+    const premiere = box.querySelector(".cours");
+    if (premiere) premiere.before(info); else box.append(info);
+  }
+  await fini;
+};
+const ouvrirSansDates = ouvrirLecon;
+ouvrirLecon = async function (c, p) {
+  await ouvrirSansDates(c, p);
+  const j = note(c.id, p) ? 0 : joursAvant(lecon(c.id, p).id);
+  if (!j) return;
+  const b = Array.from($("ecole-box").querySelectorAll("button")).find(function (x) { return x.textContent.indexOf("📝 Passer") === 0; });
+  if (b) b.replaceWith(el("p", "⏳ L'examen s'ouvre dans " + j + " jour(s). Lisez la leçon en attendant.", "card"));
+};
+
+/* ---------- BIBLIOTHÈQUE SANS INTERNET ---------- */
+let biblio = null;
+$("ouvrir-biblio").addEventListener("click", async function () {
+  go("biblio");
+  if (!biblio) {
+    $("biblio-box").textContent = "Chargement…";
+    try { biblio = await (await fetch("lecons.json")).json(); }
+    catch (e) { $("biblio-box").textContent = "Leçons introuvables. Réessayez."; return; }
+  }
+  biblioAccueil();
+});
+
+function biblioPage(titre, retour, liste) {
+  stopSpeaking();
+  const box = $("biblio-box");
+  box.textContent = "";
+  box.append(btn("← Retour", retour, "badge"), el("h2", titre));
+  liste.forEach(function (x) { const b = btn(x[0], x[1], "card"); b.style.marginBottom = "8px"; box.append(b); });
+  window.scrollTo(0, 0);
+  return box;
+}
+
+function biblioAccueil() {
+  biblioPage("📚 Leçons sans internet", function () { go("accueil"); }, [["🏫 École, par classe", biblioClasses], ["🎓 Académies", biblioAcademies]]);
+}
+
+function biblioAcademies() {
+  biblioPage("🎓 Académies", biblioAccueil, biblio.groupes.map(function (g) {
+    return [g.nom, function () { biblioLecons(g.nom, g.lecons || [], biblioAcademies); }];
+  }));
+}
+
+function biblioClasses() {
+  const vues = [];
+  biblio.ecole.forEach(function (g) { if (vues.indexOf(g.classe) < 0) vues.push(g.classe); });
+  biblioPage("🏫 Classes", biblioAccueil, vues.map(function (c) { return [CLASSES[c - 1], function () { biblioCours(c); }]; }));
+}
+
+function biblioCours(c) {
+  biblioPage(CLASSES[c - 1], biblioClasses, biblio.ecole.filter(function (g) { return g.classe === c; }).map(function (g) {
+    const nom = g.cours + (g.option ? " · " + g.option : "");
+    return [nom, function () { biblioLecons(nom, g.lecons, function () { biblioCours(c); }); }];
+  }));
+}
+
+function biblioLecons(titre, lecons, retour) {
+  biblioPage(titre, retour, lecons.map(function (l) {
+    return [l.t, function () {
+      const box = biblioPage(l.t, function () { biblioLecons(titre, lecons, retour); }, []);
+      box.append(el("p", l.c || "", "card pre"));
+    }];
+  }));
+}
+
+/* ---------- RAPPEL QUOTIDIEN ET BOUTON RETOUR (application Android) ---------- */
+if (NATIF) {
+  $("rappel").hidden = false;
+  const dire = function (t) { $("rappel-msg").textContent = t; };
+  const choisie = lire("jat_rappel", null);
+  if (choisie) { $("rappel-heure").value = choisie; dire("✅ Rappel actif à " + choisie + "."); }
+
+  $("rappel-oui").addEventListener("click", async function () {
+    const heure = $("rappel-heure").value || "18:00";
+    try {
+      const p = await P.LocalNotifications.requestPermissions();
+      if (p.display !== "granted") { dire("Autorisez les notifications dans les réglages du téléphone."); return; }
+      await P.LocalNotifications.cancel({ notifications: [{ id: 1 }] });
+      const hm = heure.split(":").map(Number);
+      await P.LocalNotifications.schedule({ notifications: [{ id: 1, title: "J'Apprends Tout",
+        body: "C'est l'heure d'apprendre : une leçon vous attend.",
+        schedule: { on: { hour: hm[0], minute: hm[1] }, allowWhileIdle: true } }] });
+      garder("jat_rappel", heure);
+      dire("✅ Rappel actif à " + heure + ".");
+    } catch (e) { dire("Rappel impossible : " + e.message); }
+  });
+
+  $("rappel-non").addEventListener("click", async function () {
+    await P.LocalNotifications.cancel({ notifications: [{ id: 1 }] });
+    garder("jat_rappel", null);
+    dire("Rappel désactivé.");
+  });
+
+  P.App.addListener("backButton", function () {
+    const page = document.querySelector(".page.active").id;
+    const retour = page === "biblio" && $("biblio-box").querySelector("button.badge");
+    if (retour) retour.click();
+    else if (page !== "accueil") go("accueil");
+    else P.App.exitApp();
+  });
+}
+</script>
+</body>
+</html>
